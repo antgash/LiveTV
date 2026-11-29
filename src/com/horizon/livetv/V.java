@@ -34,8 +34,9 @@ final class V {
     static final int GLASS_STRONG = 0x1FFFFFFF;
     static final int LINE = 0x29FFFFFF;
 
-    /** Themes: id, name, background, accent. "ember" is the Mars-orange house theme. */
+    /** Themes: id, name, background, accent. "live" is the house theme, matching the navy Live dot icon. */
     static final String[][] THEMES = {
+            {"live", "Live", "#0F1922", "#8FD3FF"},
             {"ember", "Ember", "#1B1411", "#FFA45C"},
             {"veil", "Veil", "#15171C", "#D9FF6B"},
             {"aurora", "Aurora", "#0E1621", "#5EF0C2"},
@@ -46,14 +47,14 @@ final class V {
             {"gilded", "Gilded", "#0F1116", "#F2C94C"},
     };
 
-    static int themeAccent = 0xFFFFA45C;
+    static int themeAccent = 0xFF8FD3FF;
     /** Accent picked from the current artwork (null = theme accent). */
     static Integer artAccent;
 
     static int accent() { return artAccent != null ? artAccent : themeAccent; }
 
     static void loadTheme(Context c) {
-        String id = U.prefs(c).getString("theme", "ember");
+        String id = U.prefs(c).getString("theme", "live");
         for (String[] t : THEMES) if (t[0].equals(id)) { BG = Color.parseColor(t[2]); themeAccent = Color.parseColor(t[3]); return; }
     }
 

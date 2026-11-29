@@ -226,7 +226,7 @@ public class GuideActivity extends Activity {
         chipBar = new LinearLayout(this);
         chipBar.setGravity(Gravity.CENTER_VERTICAL);
         chipBar.setPadding(px, V.dp(18), px, V.dp(12));
-        chipBar.addView(V.caps(this, "● Live TV", 10, 0xFFFF5A5A));
+        chipBar.addView(V.caps(this, "● Live TV", 10, 0xFFFF4D5E));
         chipCc = chip();
         chipBar.addView(chipCc, lp(-2, -2, 16, 0, 0, 0));
         chipCat = chip();
@@ -1323,7 +1323,7 @@ public class GuideActivity extends Activity {
             // now line
             float nx = gx + (n - t0) / 60f * pxMin;
             if (nx >= gx && nx <= W - padX) {
-                fill.setColor(0xFFFF5A5A);
+                fill.setColor(0xFFFF4D5E);
                 cv.drawRect(nx - V.dpf(1), headH - V.dpf(4), nx + V.dpf(1), H, fill);
                 cv.drawCircle(nx, headH - V.dpf(4), V.dpf(3.5f), fill);
             }
