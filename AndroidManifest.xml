@@ -7,11 +7,15 @@
     <uses-feature android:name="android.software.leanback" android:required="false" />
     <uses-feature android:name="android.hardware.touchscreen" android:required="false" />
 
+    <!-- Live TV favourites shared between beacon and the Live TV app (both declare it; same signing key) -->
+    <permission android:name="com.beacon.permission.LIVE_TV_FAVOURITES" android:protectionLevel="signature" />
+    <uses-permission android:name="com.beacon.permission.LIVE_TV_FAVOURITES" />
     <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
 
     <queries>
         <package android:name="com.nuvio.tv" />
+        <package android:name="com.beacon.home" />
     </queries>
 
     <application
@@ -36,5 +40,10 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+        <provider
+            android:name=".FavProvider"
+            android:authorities="com.horizon.livetv.favs"
+            android:exported="true"
+            android:permission="com.beacon.permission.LIVE_TV_FAVOURITES" />
     </application>
 </manifest>
