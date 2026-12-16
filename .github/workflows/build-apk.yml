@@ -18,15 +18,20 @@ jobs:
         run: BUILD_TOOLS=34.0.0 VERSION_CODE=$((1 + ${{ github.run_number }})) VERSION_NAME=1.0.${{ github.run_number }} bash build.sh
       - uses: actions/upload-artifact@v4
         with: { name: LiveTV, path: build/LiveTV.apk }
-      - name: Publish a numbered release
+      - name: Publish a test build
+        # Every build is a test build: a GitHub pre-release, which beacon's Live TV row never offers (it reads
+        # releases, not pre-releases). Only a TV with beacon's hidden Test builds switch on sees it.
+        # "Release to everyone" (release.yml) later turns the tested build into the latest release.
         env: { GH_TOKEN: "${{ github.token }}" }
         run: |
           TAG="v1.0.${{ github.run_number }}"
-          NOTES="Built automatically from commit ${GITHUB_SHA::7}. versionCode: $((1 + ${{ github.run_number }}))"
+          NOTES="Test build from ${GITHUB_REF_NAME} (commit ${GITHUB_SHA::7}), not released to everyone yet. versionCode: $((1 + ${{ github.run_number }}))"
           # a re-run of the same build replaces its release instead of failing on the existing tag
           gh release delete "$TAG" -y --cleanup-tag >/dev/null 2>&1 || true
-          gh release create "$TAG" build/LiveTV.apk --target "$GITHUB_SHA" -t "Live TV $TAG" -n "$NOTES" --latest
-          # Keep the newest 10 releases; older ones (and their tags) are removed so the page stays tidy.
-          gh release list --limit 100 --json tagName --jq '.[10:][].tagName' | while read -r t; do
+          gh release create "$TAG" build/LiveTV.apk --target "$GITHUB_SHA" -t "Live TV $TAG (test)" -n "$NOTES" --prerelease --latest=false
+          # Keep the newest 10 test builds and the newest 3 released builds; older ones (and their tags) are removed.
+          gh release list --limit 100 --json tagName,createdAt,isPrerelease \
+            --jq '(map(select(.isPrerelease)) | sort_by(.createdAt) | reverse | .[10:][].tagName),
+                  (map(select(.isPrerelease | not)) | sort_by(.createdAt) | reverse | .[3:][].tagName)' | while read -r t; do
             gh release delete "$t" -y --cleanup-tag || true
           done
